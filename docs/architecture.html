@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Andika;src:url(../node_modules/@fontsource/andika/files/andika-latin-400-normal.woff2)}
+@font-face{font-family:Andika;font-weight:700;src:url(../node_modules/@fontsource/andika/files/andika-latin-700-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1500px;height:1000px;font:20px/1.4 Andika;color:#2f3337;background:linear-gradient(#e3edf6 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#e3edf6 1px,transparent 1px) 0 0/40px 40px,#fff;padding:44px 60px;position:relative}
+h1{font-size:40px;margin:0;color:#1f4e9e}.sub{margin:2px 0 26px}
+.device{border:4px solid #1f4e9e;background:#fffffff2;padding:52px 34px 30px;position:relative;height:640px}
+.tab{position:absolute;left:-4px;top:-4px;background:#1f4e9e;color:#fff;padding:5px 18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:58px 74px}
+.b{background:#fff;border:2px solid #1f4e9e;padding:15px 18px;height:236px;position:relative}
+.b b{display:block;font-size:24px;color:#1f4e9e;margin-bottom:5px}.ai{background:#eef4fa;border-width:4px}
+.out{background:#edf6f0;border-color:#17683d}.out b{color:#17683d}
+.a{position:absolute;font-size:44px;line-height:1;color:#2f3337}.r{right:-62px;top:92px}.d{bottom:-54px;left:46%}.l{left:-62px;top:92px}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px}.below div{border-left:6px solid #e8c37a;background:#fff;padding:8px 18px}
+</style><body><h1>Regroup: how it works</h1><p class="sub">From a photo of a worksheet to the rule behind the wrong answers</p>
+<div class="device"><span class="tab">All of this runs in the browser. Nothing is uploaded.</span><div class="grid">
+<div class="b"><b>1. Worksheet photo</b>Finds the four corner squares, works out which sheet it is and which way up, flattens the page and cuts out each answer box.<span class="a r">→</span></div>
+<div class="b ai"><b>2. Handwriting reader</b>A neural network we trained: 62,786 parameters, 125 KB. Gives odds for every digit and flags the boxes it is unsure of.<span class="a r">→</span></div>
+<div class="b ai"><b>3. Bayesian diagnosis</b>Compares the answers with 1,161 faulty subtraction programs. Allows for careless slips and doubtful digits.<span class="a d">↓</span></div>
+<div class="b out"><b>6. For the teacher</b>The rule, shown column by column. Something to try. The whole class grouped by what they need next.</div>
+<div class="b"><b>5. Verdict</b>A rule, only slips, ask one more question, or no rule fits. A rule is named only if it also matches at least ¾ of the wrong answers exactly.<span class="a l">←</span></div>
+<div class="b ai"><b>4. Prediction and next question</b>Predicts the next wrong answer. If rules are still level, asks the question on which they disagree most.<span class="a l">←</span></div>
+</div></div>
+<div class="below"><div><b>Trained beforehand on</b><br>310,000 digits by NIST’s adult writers and tablet digits by 30 people. Tested on 514 other people.</div><div><b>Built from research</b><br>56 documented mistakes and their frequency in 1,147 real pupils (VanLehn, 1983).</div></div>

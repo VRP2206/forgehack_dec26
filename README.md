@@ -26,13 +26,7 @@ It runs entirely in the browser. There is no account, no server and no API key, 
 
 ## How it works
 
-```
-photo ─► find corner squares ─► flatten page ─► cut out boxes ─► digit network ─► odds for every digit
-                                                                                        │
-      next best question ◄── information gain ◄── Bayesian diagnosis over 1,161 rules ◄─┘
-                                                        │
-                                       verdict: a rule / only slips / ask one more / no rule fits
-```
+![Architecture: a worksheet photo goes to the handwriting reader, then Bayesian diagnosis, then prediction and next question, then a verdict for the teacher. All of it runs in the browser.](docs/architecture.png)
 
 **Reading.** A 62,786-parameter convolutional network we trained ourselves (125 KB). Inference is about 60 lines of TypeScript, so there is no ML runtime to download. Its output is calibrated odds, which go straight into the diagnosis.
 

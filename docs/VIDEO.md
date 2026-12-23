@@ -1,5 +1,7 @@
 # Demo video plan (limit 3:00, aim for 2:30)
 
+A scripted, captioned version of this demo (1:52) has already been recorded. This plan is for re-recording it by hand.
+
 Record at 1920×1080 with the browser zoomed to 125%. Start on the "Try it" page, envelope closed.
 
 | Time | On screen | Say |

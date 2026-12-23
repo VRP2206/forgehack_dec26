@@ -1,78 +1,103 @@
-# Devpost submission text
+# Devpost submission
 
-**Title:** Regroup
+Each block below matches a field or a requirement on the ForgeHacks submission form.
 
-**Tagline:** Finds the rule behind a pupil's wrong subtraction answers, and proves it by predicting the next one.
+## Project title
 
-**Track:** AI + Education
+Regroup
 
-**Try it:** https://regroup-alpha.vercel.app
+## Short description (the tagline field, under 200 characters)
+
+Pupils' wrong subtraction answers often follow a hidden faulty rule. Regroup reads their handwriting, finds the rule, and proves it by predicting the next wrong answer.
+
+## Track
+
+AI + Education
+
+## Links
+
+- Live site: https://regroup-alpha.vercel.app
+- Code: https://github.com/VRP2206/forgehack_dec26
+- Video: *paste the YouTube link here*
+
+## Built with
+
+typescript, vite, python, pytorch, opencv, node.js, vercel
 
 ---
 
-## Inspiration
+# Written description (paste everything below)
 
-A pupil writes 80 − 24 = 64, 800 − 168 = 542 and 411 − 215 = 106. It looks careless. It is mostly two mistakes, repeated perfectly.
+## Problem statement and target users
 
-In 1978 two researchers showed that children's wrong arithmetic is often a consistent faulty procedure. By 1983 they had a catalogue of these mistakes, collected from over a thousand real pupils, and a program that could diagnose them from typed answers on a research computer. Then it stayed in the archives.
+A pupil writes 80 − 24 = 64, 800 − 168 = 542 and 411 − 215 = 106. It looks careless. It is mostly two mistakes, repeated consistently.
 
-Teachers still need it. When 90 elementary teachers were given a pupil's subtraction, fewer than half identified every instance of the pattern. And this year, a study of 11 AI models found that every one did worse on real pupils' handwritten maths when it contained mistakes.
+Researchers have known since 1978 that many of children's wrong arithmetic answers come from a faulty procedure followed faithfully. More practice does not fix that, because the pupil is practising the mistake. But a mark out of ten hides it, and it is hard to spot by eye. When 90 elementary teachers were given a pupil's subtraction work, fewer than half identified every instance of the pattern (Riccomini, 2005). General AI models struggle as well: a 2026 study of 11 of them found that all did worse on real pupils' handwritten maths when it contained mistakes (Lucy et al., 2026).
 
-We wanted to give teachers the 1983 idea in a form they could use on Monday: take a photo, find out why.
+**Who it is for:** primary teachers, teaching assistants and tutors of pupils learning written subtraction, roughly ages 7 to 11. They have a pile of worksheets and a few minutes to decide who needs what tomorrow.
 
 ## What it does
 
-**It predicts wrong answers.** The first screen shows a real pupil's sums, printed in a 1981 paper. One is hidden. Regroup's prediction is in a sealed envelope. Open it: 605. The pupil wrote 605.
+**It predicts wrong answers.** The first screen shows a real pupil's sums, printed in a 1981 research paper. One is hidden, and Regroup's prediction is in a sealed envelope. Open it: 605. The pupil wrote 605.
 
-**Be the pupil.** Pick a wrong way to subtract and stick to it, writing with a finger or mouse. After a few questions Regroup seals a prediction. You answer. The envelope opens. If you invent a rule it does not know, it should tell you so instead of guessing.
+**Be the pupil.** Pick a wrong way to subtract and stick to it, writing with a finger or mouse. After a few questions Regroup seals a prediction, you answer, and the envelope opens. If you invent a rule it does not know, it should say so instead of guessing.
 
-**Check a worksheet.** Print a sheet, photograph the answers. Regroup reads the handwriting, names the rule, shows it column by column beside the usual method, and suggests what to try.
+**Check a worksheet.** Print a sheet and photograph the answers. Regroup reads the handwriting, names the rule, shows it column by column beside the usual method, and suggests what to try. Digits it is unsure of are flagged, and any digit can be corrected.
 
-**Regroup the class.** Pupils are grouped by what they need next. Two pupils with the same score can need completely different help, and a pupil who only slipped may need none.
+**Regroup the class.** Pupils are grouped by what they need next, not by score. Pupils who only slipped are kept apart from pupils who need teaching.
 
-There is no account, no server and no API key. Photos never leave the device.
+## Technical approach and how we used AI
 
-## How we built it
+**1. A handwriting reader we trained ourselves.** A convolutional neural network with 62,786 parameters, 125 KB in size. We trained it in PyTorch on 310,000 digits by adults plus tablet writing from 30 people, and held out every high-school student in the NIST collection for testing. It runs on inference code we wrote in TypeScript, checked against PyTorch, so the browser downloads no ML runtime. It gives calibrated odds for every digit.
 
-**A reader we trained ourselves.** A 62,786-parameter convolutional network, 125 KB, trained on 310,000 digits by adults plus tablet writing from 30 people. We held out every high-school student in the NIST collection for testing. It runs on inference code we wrote in TypeScript, checked against PyTorch.
+**2. A working model of 1,161 ways to get subtraction wrong.** We wrote column subtraction as a program with 56 switchable mistakes, taken from a 1983 research report. 65 worked examples printed in that report are now unit tests.
 
-**A working model of 1,161 ways to get subtraction wrong.** We wrote column subtraction as a program with 56 switchable mistakes from the 1983 report. 65 worked examples printed in that report are now our unit tests. Checking them against the scanned pages caught an error in our own transcription and what looks like a misprint in the original.
+**3. Bayesian diagnosis.** Each faulty program is weighed against the pupil's answers. The starting odds come from how often each mistake was found in 1,147 real pupils, and the model allows for careless slips and doubtful handwriting. Leading rules are extended with further mistakes, so new combinations can be found.
 
-**Bayesian diagnosis.** Each faulty program is weighed against the pupil's answers, starting from how often it was seen in 1,147 real pupils and allowing for careless slips. Then Regroup asks the question on which the surviving rules disagree most.
+**4. Choosing the next question.** Regroup asks the question with the highest expected information: the one on which the surviving rules disagree most.
 
-**No language model at run time.** A diagnosis should be the same every time, explainable, and work on a school laptop with bad wifi.
+**5. Knowing when to stop.** A rule is named only if it is at least 80% likely and also reproduces at least three quarters of the wrong answers exactly.
+
+There is no language model at run time. A diagnosis should be the same every time, explainable to a teacher, and work on an old laptop with bad wifi. We also used Claude Code, an AI coding agent, to help research, build and test the project.
 
 ## Results
 
-- **15 of 17** wrong answers by two real pupils predicted exactly, each from the pupil's other answers. It also reaches the same diagnosis as the original 1981 system for both, including a four-mistake combination.
+- **15 of 17** wrong answers by two real pupils predicted exactly, each from that pupil's other answers. For both pupils it also reaches the same diagnosis as the original 1981 system, including a combination of four mistakes.
+- **1 of 17** on the same test for Gemma 3 12B, a language model run on our own machine. That is one small model with one prompt, so we do not claim more than that.
 - **95%** of next wrong answers predicted exactly for simulated pupils with mixes of mistakes not in the source data, after one 12-question sheet.
-- **90%** after four questions Regroup chose, against **46%** after four random ones.
-- **99.2%** of digits by 500 high-school students read correctly, none of them in training.
-- Gemma 3 12B, a language model running on our own machine, got **1 of 17** on the same real-pupil test. It is one small model, so we do not claim more than that.
+- **90%** after four questions Regroup chose, against **46%** after four random ones, on the same simulated pupils.
+- **99.2%** of 58,646 digits by 500 high-school students read correctly. None of those students were in training.
+
+## How it creates real-world impact
+
+**It changes what happens next.** Two pupils can both score 5 out of 12 and need different help. One never trades a ten. The other trades well until there is a 0. A third only slipped and needs no reteaching at all. Regroup separates them from one sheet of paper.
+
+**It fits how teachers already work.** Print, collect, photograph. Pupils need no devices and no accounts.
+
+**It costs nothing to run.** Everything happens in the browser. There is no server and no API bill, so there is no cost per pupil.
+
+**It is private by design.** Photos of children's work never leave the device. The site's security policy blocks connections to any other server. Pupils are numbers, not names.
+
+**What we have not shown.** No teacher or child has used it yet, so we have no evidence about learning. Research has not settled whether teaching aimed at a specific mistake beats teaching the method again; a 1989 study in algebra found no clear difference. We think the safest benefit is the sorting: who has a rule, who slipped, and who needs a conversation.
 
 ## Challenges we ran into
 
 - **A result that was too good.** Our first simulation scored 100%. The simulated pupils came from the same table as our starting odds, so it proved very little. We built harder tests, with unfamiliar mixes and pupils who break their own rule, and report those.
-- **A reader that only knew American handwriting.** 99% on NIST, 92% on tablet writing from another country, because NIST has no crossed 7s or flagged 1s. Adding 30 writers brought it to 98% on 14 people it had never seen.
-- **Confident about rules it did not know.** With a pupil's rule removed from the library, it still named some other rule 41% of the time. Requiring an exact match to most wrong answers cut that to about 11%.
-- **A crash found by a stress test.** A thoroughly erratic pupil left no rule standing and broke the prediction. That is now a regression test.
+- **A reader that only knew American handwriting.** It scored 99% on NIST but 92% on tablet writing by other people, because NIST has few crossed 7s or flagged 1s. Adding 30 writers brought it to 98% on 14 people it had never seen.
+- **Confident about rules it did not know.** With a pupil's rule removed from the library, it still named some other rule 41% of the time. Requiring an exact match to most wrong answers cut that to 11%.
 
 ## What we learned
 
-The most useful thing an education tool can say is sometimes "I don't know, ask them". Three verdicts matter: this pupil has a rule, this pupil only slipped, and this pupil needs a conversation.
+The most useful thing an education tool can say is sometimes "I don't know, ask them".
 
-## Where it stops
+## Limits
 
-No child or teacher has used it yet. The real-pupil result is two pupils. Young children's handwriting is untested, because we found no open dataset of it. Photo accuracy was measured on computer-made photos with real handwriting. And research has not settled whether teaching aimed at a specific mistake beats teaching the method again: a 1989 study in algebra found no clear difference.
+The real-pupil result is two pupils. Young children's handwriting is untested, because we found no open dataset of it. Photo accuracy was measured on computer-made photos with real handwriting. Regroup covers the rules of 89% of the pupils who were given a diagnosis in the source study.
 
 ## What's next
 
-A classroom trial with a few teachers. Addition and multiplication, which have catalogues of their own. A mode that proposes a new rule when none fits.
+A trial with a few teachers. Addition and multiplication. A mode that proposes a new rule when none fits.
 
-## Built with
+## Is this built on an existing project?
 
-TypeScript, Vite, PyTorch, OpenCV, Python, Node.js
-
-## Built during the hackathon
-
-Everything in the repository. The mistake catalogue and frequencies come from published research, and the handwriting from public datasets, all credited in the README.
+No. All the code was written during the hackathon. The catalogue of mistakes and their frequencies come from published research, and the handwriting from public datasets. All are credited in the README.
