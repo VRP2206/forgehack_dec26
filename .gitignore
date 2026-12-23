@@ -7,3 +7,4 @@ __pycache__/
 /training/cache/
 .DS_Store
 .vercel
+.env*

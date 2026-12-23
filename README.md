@@ -4,6 +4,8 @@
 
 ForgeHacks December 2026, AI + Education track.
 
+**Live: https://regroup-alpha.vercel.app**
+
 ![A real pupil's sums from 1981. The envelope opens to show the predicted wrong answer, 605, which is what the pupil wrote.](docs/envelope.jpg)
 
 ## The problem

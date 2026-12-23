@@ -6,6 +6,8 @@
 
 **Track:** AI + Education
 
+**Try it:** https://regroup-alpha.vercel.app
+
 ---
 
 ## Inspiration
