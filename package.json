@@ -1,0 +1,26 @@
+{
+  "name": "regroup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds the rule behind a pupil's wrong subtraction answers, then predicts the next one.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^5.3.1",
+    "@fontsource/gochi-hand": "^5.3.1"
+  }
+}
