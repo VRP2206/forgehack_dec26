@@ -1,0 +1,13 @@
+{
+  "photos": 60,
+  "found": 60,
+  "boxesReadCorrectly": 0.9940972222222222,
+  "writtenDigitsReadCorrectly": 0.9922089825847846,
+  "wholeAnswersReadCorrectly": 0.9763888888888889,
+  "nextAnswerPredicted": {
+    "keepingDoubt": 0.9865771812080537,
+    "bestGuessOnly": 0.9865771812080537,
+    "perfectReading": 0.9865771812080537
+  },
+  "secondsPerPhoto": 0.31355958666666667
+}
