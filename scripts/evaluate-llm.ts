@@ -56,12 +56,21 @@ const rows: object[] = [];
 const score: Record<string, { n: number; llm: number; regroup: number }> = {};
 for (const c of cases) {
   const started = Date.now();
+  // Streamed, because Node gives up on a reply that sends nothing for five minutes.
   const response = await fetch(`http://${process.env.OLLAMA_HOST ?? "127.0.0.1:11434"}/api/chat`, {
     method: "POST",
-    body: JSON.stringify({ model, stream: false, options: { temperature: 0, seed: 1, num_ctx: 8192, num_predict: LIMIT }, messages: [{ role: "user", content: prompt(c) }] }),
-  }).then((r) => r.json() as Promise<{ message?: { content: string }; error?: string }>);
-  if (!response.message) throw new Error(response.error);
-  const said = [...response.message.content.matchAll(/ANSWER:\W*([\d,]+)/gi)].at(-1)?.[1]?.replaceAll(",", "").replace(/^0+(?=\d)/, "") ?? null;
+    body: JSON.stringify({ model, stream: true, options: { temperature: 0, seed: 1, num_ctx: LIMIT + 1500, num_predict: LIMIT }, messages: [{ role: "user", content: prompt(c) }] }),
+  });
+  if (!response.ok) throw new Error(await response.text());
+  let reply = "";
+  let tokens = 0;
+  for (const line of (await response.text()).trim().split("\n")) {
+    const part = JSON.parse(line) as { message?: { content: string }; eval_count?: number; error?: string };
+    if (part.error) throw new Error(part.error);
+    reply += part.message?.content ?? "";
+    tokens = part.eval_count ?? tokens;
+  }
+  const said = [...reply.matchAll(/ANSWER:\W*([\d,]+)/gi)].at(-1)?.[1]?.replaceAll(",", "").replace(/^0+(?=\d)/, "") ?? null;
   const d = new Diagnoser();
   for (const { p, wrote } of c.seen) d.observe(p, certain(wrote === "blank" ? [null] : digits(Number(wrote)), digits(p.top).length + 1));
   const ours = d.predict(c.ask).answers[0]!.key;
@@ -69,7 +78,7 @@ for (const c of cases) {
   group.n++;
   group.llm += +(said === c.truth);
   group.regroup += +(ours === c.truth);
-  rows.push({ source: c.source, ask: `${c.ask.top}-${c.ask.bottom}`, truth: c.truth, said, ours, seconds: (Date.now() - started) / 1000 });
+  rows.push({ source: c.source, ask: `${c.ask.top}-${c.ask.bottom}`, truth: c.truth, said, ours, tokens, seconds: (Date.now() - started) / 1000 });
   console.log(`${c.source.padEnd(22)} ${c.ask.top}-${c.ask.bottom} truth ${c.truth} ${model} ${said} regroup ${ours}  ${((Date.now() - started) / 1000).toFixed(1)}s`);
   writeFileSync(new URL(`../data/results-llm-${model.replace(/[^\w.]/g, "-")}.json`, import.meta.url), `${JSON.stringify({ model, tokenLimit: LIMIT, score, rows }, null, 1)}\n`);
 }

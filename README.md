@@ -54,7 +54,7 @@ photo ─► find corner squares ─► flatten page ─► cut out boxes ─►
 | Digits drawn on a tablet by 14 people, none in training (3,498 digits) | 98.3% |
 | Answer boxes read from 60 computer-made photos; again with faint pencil and heavy blur | 99.4%; 98.7% |
 
-<!-- LLM -->
+**Against a language model.** We gave Gemma 3 12B, running locally, the same task: the pupil's other answers, and a request to predict the next one. It got 1 of 17 right for the two real pupils (Regroup: 15) and 2 of 23 for simulated ones (Regroup: 21). This is one small model with one prompt, so it does not show what the largest models can do. In published work covering nine models of up to 120 billion parameters, accuracy on a similar task averaged 40% ([MalruleLib](https://arxiv.org/abs/2601.03217)).
 
 Everything here can be re-run; see below. Raw output is in [`data/`](data).
 

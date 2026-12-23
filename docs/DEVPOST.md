@@ -46,7 +46,7 @@ There is no account, no server and no API key. Photos never leave the device.
 - **95%** of next wrong answers predicted exactly for simulated pupils with mixes of mistakes not in the source data, after one 12-question sheet.
 - **90%** after four questions Regroup chose, against **46%** after four random ones.
 - **99.2%** of digits by 500 high-school students read correctly, none of them in training.
-<!-- LLM -->
+- Gemma 3 12B, a language model running on our own machine, got **1 of 17** on the same real-pupil test. It is one small model, so we do not claim more than that.
 
 ## Challenges we ran into
 

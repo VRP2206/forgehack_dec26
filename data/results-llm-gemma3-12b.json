@@ -1,0 +1,338 @@
+{
+ "model": "gemma3:12b",
+ "tokenLimit": 1500,
+ "score": {
+  "real": {
+   "n": 17,
+   "llm": 1,
+   "regroup": 15
+  },
+  "simulated": {
+   "n": 23,
+   "llm": 2,
+   "regroup": 21
+  }
+ },
+ "rows": [
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "53-20",
+   "truth": "30",
+   "said": "6",
+   "ours": "30",
+   "seconds": 32.562
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "23-8",
+   "truth": "5",
+   "said": null,
+   "ours": "5",
+   "seconds": 34.394
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "2003-24",
+   "truth": "1",
+   "said": "2",
+   "ours": "1",
+   "seconds": 14.982
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "203-109",
+   "truth": "106",
+   "said": "106",
+   "ours": "106",
+   "seconds": 18.432
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "1043-505",
+   "truth": "2",
+   "said": "7",
+   "ours": "2",
+   "seconds": 18.714
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "520-467",
+   "truth": "140",
+   "said": null,
+   "ours": "140",
+   "seconds": 37.873
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "10214-8375",
+   "truth": "161",
+   "said": "7126",
+   "ours": "161",
+   "seconds": 12.424
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "909-458",
+   "truth": "501",
+   "said": "1",
+   "ours": "501",
+   "seconds": 20.844
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "10300-546",
+   "truth": "200",
+   "said": null,
+   "ours": "200",
+   "seconds": 35.869
+  },
+  {
+   "source": "real pupil, Figure 2",
+   "ask": "70001-391",
+   "truth": "0",
+   "said": "49101",
+   "ours": "0",
+   "seconds": 10.641
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "80-24",
+   "truth": "64",
+   "said": "66",
+   "ours": "56",
+   "seconds": 11.692
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "800-168",
+   "truth": "542",
+   "said": "768",
+   "ours": "542",
+   "seconds": 9.823
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "411-215",
+   "truth": "106",
+   "said": "204",
+   "ours": "106",
+   "seconds": 10.532
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "5391-2697",
+   "truth": "2604",
+   "said": "336",
+   "ours": "2604",
+   "seconds": 12.225
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "3005-28",
+   "truth": "1088",
+   "said": "105",
+   "ours": "1087",
+   "seconds": 22.9
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "700-5",
+   "truth": "605",
+   "said": "7",
+   "ours": "605",
+   "seconds": 11.613
+  },
+  {
+   "source": "real pupil, Figure 3",
+   "ask": "608-209",
+   "truth": "309",
+   "said": "4017",
+   "ours": "309",
+   "seconds": 13.591
+  },
+  {
+   "source": "simulated",
+   "ask": "2902-1719",
+   "truth": "1193",
+   "said": "3611",
+   "ours": "1193",
+   "seconds": 10.79
+  },
+  {
+   "source": "simulated",
+   "ask": "9122-8542",
+   "truth": "9680",
+   "said": "1",
+   "ours": "9680",
+   "seconds": 9.671
+  },
+  {
+   "source": "simulated",
+   "ask": "1051-68",
+   "truth": "982",
+   "said": "984",
+   "ours": "982",
+   "seconds": 29.251
+  },
+  {
+   "source": "simulated",
+   "ask": "4347-3553",
+   "truth": "1214",
+   "said": "78910",
+   "ours": "1214",
+   "seconds": 22.682
+  },
+  {
+   "source": "simulated",
+   "ask": "6475-3416",
+   "truth": "3_59",
+   "said": "3069",
+   "ours": "3059",
+   "seconds": 12.533
+  },
+  {
+   "source": "simulated",
+   "ask": "1084-573",
+   "truth": "1511",
+   "said": "1511",
+   "ours": "1511",
+   "seconds": 12.159
+  },
+  {
+   "source": "simulated",
+   "ask": "6273-2283",
+   "truth": "3090",
+   "said": null,
+   "ours": "3090",
+   "seconds": 34.249
+  },
+  {
+   "source": "simulated",
+   "ask": "706-507",
+   "truth": "209",
+   "said": "2013",
+   "ours": "209",
+   "seconds": 7.256
+  },
+  {
+   "source": "simulated",
+   "ask": "4633-3981",
+   "truth": "1352",
+   "said": "37",
+   "ours": "1352",
+   "seconds": 7.024
+  },
+  {
+   "source": "simulated",
+   "ask": "9112-7044",
+   "truth": "2148",
+   "said": "16256",
+   "ours": "2148",
+   "seconds": 17.054
+  },
+  {
+   "source": "simulated",
+   "ask": "7039-2068",
+   "truth": "5071",
+   "said": "56917",
+   "ours": "5071",
+   "seconds": 9.098
+  },
+  {
+   "source": "simulated",
+   "ask": "1127-389",
+   "truth": "1038",
+   "said": "1262",
+   "ours": "1038",
+   "seconds": 10.46
+  },
+  {
+   "source": "simulated",
+   "ask": "3005-2207",
+   "truth": "708",
+   "said": "1808",
+   "ours": "708",
+   "seconds": 10.249
+  },
+  {
+   "source": "simulated",
+   "ask": "9142-7423",
+   "truth": "729",
+   "said": "7",
+   "ours": "729",
+   "seconds": 9.495
+  },
+  {
+   "source": "simulated",
+   "ask": "2307-1861",
+   "truth": "1566",
+   "said": "4168",
+   "ours": "1566",
+   "seconds": 9.02
+  },
+  {
+   "source": "simulated",
+   "ask": "3005-2207",
+   "truth": "708",
+   "said": null,
+   "ours": "708",
+   "seconds": 30.467
+  },
+  {
+   "source": "simulated",
+   "ask": "5504-4395",
+   "truth": "1119",
+   "said": "1899",
+   "ours": "1119",
+   "seconds": 11.707
+  },
+  {
+   "source": "simulated",
+   "ask": "123-59",
+   "truth": "144",
+   "said": "633",
+   "ours": "144",
+   "seconds": 31.169
+  },
+  {
+   "source": "simulated",
+   "ask": "2089-156",
+   "truth": "2133",
+   "said": "2540",
+   "ours": "2133",
+   "seconds": 8.042
+  },
+  {
+   "source": "simulated",
+   "ask": "1026-80",
+   "truth": "1046",
+   "said": "1826",
+   "ours": "46",
+   "seconds": 13.013
+  },
+  {
+   "source": "simulated",
+   "ask": "3745-3329",
+   "truth": "424",
+   "said": "7074",
+   "ours": "424",
+   "seconds": 29.811
+  },
+  {
+   "source": "simulated",
+   "ask": "2030-437",
+   "truth": "1693",
+   "said": "2467",
+   "ours": "1693",
+   "seconds": 21.646
+  },
+  {
+   "source": "simulated",
+   "ask": "20-1",
+   "truth": "21",
+   "said": "21",
+   "ours": "21",
+   "seconds": 13.963
+  }
+ ]
+}
