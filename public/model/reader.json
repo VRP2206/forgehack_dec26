@@ -1,0 +1,1 @@
+{"layers": [{"in": 1, "out": 16, "stride": 1}, {"in": 16, "out": 24, "stride": 2}, {"in": 24, "out": 32, "stride": 1}, {"in": 32, "out": 48, "stride": 2}, {"in": 48, "out": 64, "stride": 2}], "flat": 1024, "classes": 10}
