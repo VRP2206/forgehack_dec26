@@ -154,7 +154,7 @@ figcaption { color: var(--soft); font-size: 0.95rem; margin-top: 0.4rem; }
 .print-only { display: none; }
 @media print {
   header, footer, .actions, .detail { display: none; }
-  main { padding: 0; }
+  main { padding: 14mm; }
   .group { break-inside: avoid; }
   body.printing > :not(.print-only) { display: none; }
   body.printing .print-only { display: block; }

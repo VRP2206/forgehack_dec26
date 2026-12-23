@@ -46,7 +46,7 @@ export function sheetSVG(sheet: number, label = ""): string {
   parts.push(
     `<text x="28" y="18.5" font-size="5">Sheet ${SHEET_NAMES[sheet]}</text>`,
     `<text x="28" y="29" font-size="4.2">Pupil number ${label || "________"}</text>`,
-    `<text x="182" y="29" font-size="4.2" text-anchor="end">Write one digit in each box. Leave a box empty if you do not need it.</text>`,
+    `<text x="184" y="29" font-size="3.8" text-anchor="end">One digit in each box. Leave spare boxes empty.</text>`,
   );
   SHEETS[sheet]!.forEach((p, i) => {
     const o = origin(i);

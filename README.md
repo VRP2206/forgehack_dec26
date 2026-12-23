@@ -63,6 +63,7 @@ Everything here can be re-run; see below. Raw output is in [`data/`](data).
 - **No child or teacher has used this.** "Real pupils" means two pupils whose answers were printed in a paper. That is a very small sample.
 - **Young children's handwriting is untested.** We found no open dataset of it. Teenagers' writing is the closest we could get.
 - **The photos are computer-made**, using real handwriting. Real phone photos may be harder.
+- **A 1 with a long flag can be read as a 7**, sometimes without the box being marked as doubtful. Teachers should glance down the list of digits.
 - **Simulated pupils flatter us.** Pupils drawn from the same table as our starting odds are predicted almost perfectly, so we do not count that as evidence and report the unfamiliar mixes instead.
 - **Some rules are missing.** We cover 89% of the pupils given a diagnosis in the source data. When a pupil's rule is missing, Regroup still names a wrong one 11% of the time.
 - **Diagnosis may not improve teaching by itself.** [Sleeman et al. (1989)](https://onlinelibrary.wiley.com/doi/abs/10.1207/s15516709cog1304_3) found no clear benefit over simply reteaching, in algebra.
