@@ -1,0 +1,333 @@
+{
+  "pupilsPerCondition": 300,
+  "hypotheses": 1161,
+  "bugs": 56,
+  "coverageOfRealBuggyPupils": 0.888,
+  "realPupils": [
+    {
+      "label": "Figure 2",
+      "right": 10,
+      "wrongAnswers": 10,
+      "rows": [
+        {
+          "top": 53,
+          "bottom": 20,
+          "wrote": 30,
+          "predicted": "30"
+        },
+        {
+          "top": 23,
+          "bottom": 8,
+          "wrote": 5,
+          "predicted": "5"
+        },
+        {
+          "top": 2003,
+          "bottom": 24,
+          "wrote": 1,
+          "predicted": "1"
+        },
+        {
+          "top": 203,
+          "bottom": 109,
+          "wrote": 106,
+          "predicted": "106"
+        },
+        {
+          "top": 1043,
+          "bottom": 505,
+          "wrote": 2,
+          "predicted": "2"
+        },
+        {
+          "top": 520,
+          "bottom": 467,
+          "wrote": 140,
+          "predicted": "140"
+        },
+        {
+          "top": 10214,
+          "bottom": 8375,
+          "wrote": 161,
+          "predicted": "161"
+        },
+        {
+          "top": 909,
+          "bottom": 458,
+          "wrote": 501,
+          "predicted": "501"
+        },
+        {
+          "top": 10300,
+          "bottom": 546,
+          "wrote": 200,
+          "predicted": "200"
+        },
+        {
+          "top": 70001,
+          "bottom": 391,
+          "wrote": 0,
+          "predicted": "0"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "right": 5,
+      "wrongAnswers": 7,
+      "rows": [
+        {
+          "top": 80,
+          "bottom": 24,
+          "wrote": 64,
+          "predicted": "56"
+        },
+        {
+          "top": 800,
+          "bottom": 168,
+          "wrote": 542,
+          "predicted": "542"
+        },
+        {
+          "top": 411,
+          "bottom": 215,
+          "wrote": 106,
+          "predicted": "106"
+        },
+        {
+          "top": 5391,
+          "bottom": 2697,
+          "wrote": 2604,
+          "predicted": "2604"
+        },
+        {
+          "top": 3005,
+          "bottom": 28,
+          "wrote": 1088,
+          "predicted": "1087"
+        },
+        {
+          "top": 700,
+          "bottom": 5,
+          "wrote": 605,
+          "predicted": "605"
+        },
+        {
+          "top": 608,
+          "bottom": 209,
+          "wrote": 309,
+          "predicted": "309"
+        }
+      ]
+    }
+  ],
+  "unknownRules": {
+    "pupils": 280,
+    "namesARuleAnyway": 0.10714285714285714,
+    "exact": 0.406816533720087,
+    "exactWhenNamed": 0.78
+  },
+  "falseAlarms": 0,
+  "conditions": [
+    {
+      "kind": "typical",
+      "strategy": "sheet",
+      "questions": 12,
+      "slipRate": 0.1,
+      "exact": 0.9993297587131368,
+      "confidentShare": 0.9966487935656837,
+      "exactWhenConfident": 0.9993275050437121,
+      "alwaysGuessCommonest": 0.36394101876675605
+    },
+    {
+      "kind": "typical",
+      "strategy": "sheet",
+      "questions": 16,
+      "slipRate": 0.1,
+      "exact": 1,
+      "confidentShare": 1,
+      "exactWhenConfident": 1,
+      "alwaysGuessCommonest": 0.3719839142091153
+    },
+    {
+      "kind": "novel",
+      "strategy": "sheet",
+      "questions": 12,
+      "slipRate": 0.1,
+      "exact": 0.954,
+      "confidentShare": 0.9753333333333334,
+      "exactWhenConfident": 0.9630895420369104,
+      "alwaysGuessCommonest": 0.08066666666666666
+    },
+    {
+      "kind": "novel",
+      "strategy": "sheet",
+      "questions": 16,
+      "slipRate": 0.1,
+      "exact": 0.9853333333333333,
+      "confidentShare": 0.998,
+      "exactWhenConfident": 0.9859719438877755,
+      "alwaysGuessCommonest": 0.08666666666666667
+    },
+    {
+      "kind": "inconsistent",
+      "strategy": "sheet",
+      "questions": 12,
+      "slipRate": 0.1,
+      "exact": 0.9658176943699732,
+      "confidentShare": 0.7084450402144772,
+      "exactWhenConfident": 0.988647114474929,
+      "alwaysGuessCommonest": 0.3679624664879357
+    },
+    {
+      "kind": "inconsistent",
+      "strategy": "sheet",
+      "questions": 16,
+      "slipRate": 0.1,
+      "exact": 0.9886058981233244,
+      "confidentShare": 0.7439678284182306,
+      "exactWhenConfident": 0.9972972972972973,
+      "alwaysGuessCommonest": 0.35723860589812334
+    },
+    {
+      "kind": "novel",
+      "strategy": "sheet",
+      "questions": 12,
+      "slipRate": 0,
+      "exact": 0.9593333333333334,
+      "confidentShare": 0.9786666666666667,
+      "exactWhenConfident": 0.9666212534059946,
+      "alwaysGuessCommonest": 0.076
+    },
+    {
+      "kind": "novel",
+      "strategy": "sheet",
+      "questions": 12,
+      "slipRate": 0.2,
+      "exact": 0.95,
+      "confidentShare": 0.9446666666666667,
+      "exactWhenConfident": 0.9682427664079041,
+      "alwaysGuessCommonest": 0.08133333333333333
+    },
+    {
+      "kind": "novel",
+      "strategy": "chosen",
+      "questions": 4,
+      "slipRate": 0.1,
+      "exact": 0.8986666666666666,
+      "confidentShare": 0.8473333333333334,
+      "exactWhenConfident": 0.939417781274587,
+      "alwaysGuessCommonest": 0.08
+    },
+    {
+      "kind": "novel",
+      "strategy": "random",
+      "questions": 4,
+      "slipRate": 0.1,
+      "exact": 0.4633333333333333,
+      "confidentShare": 0.5013333333333333,
+      "exactWhenConfident": 0.651595744680851,
+      "alwaysGuessCommonest": 0.07533333333333334
+    },
+    {
+      "kind": "novel",
+      "strategy": "form1983",
+      "questions": 4,
+      "slipRate": 0.1,
+      "exact": 0.3426666666666667,
+      "confidentShare": 0.292,
+      "exactWhenConfident": 0.6461187214611872,
+      "alwaysGuessCommonest": 0.08
+    },
+    {
+      "kind": "novel",
+      "strategy": "chosen",
+      "questions": 8,
+      "slipRate": 0.1,
+      "exact": 0.9666666666666667,
+      "confidentShare": 0.982,
+      "exactWhenConfident": 0.9708078750848609,
+      "alwaysGuessCommonest": 0.072
+    },
+    {
+      "kind": "novel",
+      "strategy": "random",
+      "questions": 8,
+      "slipRate": 0.1,
+      "exact": 0.6353333333333333,
+      "confidentShare": 0.7026666666666667,
+      "exactWhenConfident": 0.7552182163187856,
+      "alwaysGuessCommonest": 0.084
+    },
+    {
+      "kind": "novel",
+      "strategy": "form1983",
+      "questions": 8,
+      "slipRate": 0.1,
+      "exact": 0.53,
+      "confidentShare": 0.7173333333333334,
+      "exactWhenConfident": 0.6765799256505576,
+      "alwaysGuessCommonest": 0.072
+    },
+    {
+      "kind": "novel",
+      "strategy": "chosen",
+      "questions": 12,
+      "slipRate": 0.1,
+      "exact": 0.9833333333333333,
+      "confidentShare": 0.9933333333333333,
+      "exactWhenConfident": 0.9832214765100671,
+      "alwaysGuessCommonest": 0.08066666666666666
+    },
+    {
+      "kind": "novel",
+      "strategy": "random",
+      "questions": 12,
+      "slipRate": 0.1,
+      "exact": 0.7106666666666667,
+      "confidentShare": 0.8046666666666666,
+      "exactWhenConfident": 0.7879038939519469,
+      "alwaysGuessCommonest": 0.08066666666666666
+    },
+    {
+      "kind": "novel",
+      "strategy": "form1983",
+      "questions": 12,
+      "slipRate": 0.1,
+      "exact": 0.8253333333333334,
+      "confidentShare": 0.9113333333333333,
+      "exactWhenConfident": 0.8814923189465984,
+      "alwaysGuessCommonest": 0.08066666666666666
+    },
+    {
+      "kind": "novel",
+      "strategy": "chosen",
+      "questions": 20,
+      "slipRate": 0.1,
+      "exact": 0.9913333333333333,
+      "confidentShare": 1,
+      "exactWhenConfident": 0.9913333333333333,
+      "alwaysGuessCommonest": 0.08533333333333333
+    },
+    {
+      "kind": "novel",
+      "strategy": "random",
+      "questions": 20,
+      "slipRate": 0.1,
+      "exact": 0.784,
+      "confidentShare": 0.856,
+      "exactWhenConfident": 0.8473520249221184,
+      "alwaysGuessCommonest": 0.06866666666666667
+    },
+    {
+      "kind": "novel",
+      "strategy": "form1983",
+      "questions": 20,
+      "slipRate": 0.1,
+      "exact": 0.976,
+      "confidentShare": 0.9926666666666667,
+      "exactWhenConfident": 0.9778374748153122,
+      "alwaysGuessCommonest": 0.08533333333333333
+    }
+  ]
+}
