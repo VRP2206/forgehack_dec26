@@ -16,9 +16,9 @@ AI + Education
 
 ## Links
 
-- Live site: https://regroup-alpha.vercel.app
+- Live site: https://regroup.vrp.dev
 - Code: https://github.com/VRP2206/forgehack_dec26
-- Video: *paste the YouTube link here*
+- Video: https://youtu.be/TDhi9McOgTU
 
 ## Built with
 
