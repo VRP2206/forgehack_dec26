@@ -70,7 +70,7 @@ There is no language model at run time. A diagnosis should be the same every tim
 
 ## How it creates real-world impact
 
-**It changes what happens next.** Two pupils can both score 5 out of 12 and need different help. One never trades a ten. The other trades well until there is a 0. A third only slipped and needs no reteaching at all. Regroup separates them from one sheet of paper.
+**It changes what happens next.** On our printed sheet A, two pupils can both score 3 out of 12 and need different help. One always takes the smaller digit from the larger, and has not learned to trade. The other adds the ten but never takes it from the next column. A pupil who only slipped needs no reteaching at all. Regroup tells them apart from one sheet of paper.
 
 **It fits how teachers already work.** Print, collect, photograph. Pupils need no devices and no accounts.
 
@@ -84,7 +84,7 @@ There is no language model at run time. A diagnosis should be the same every tim
 
 - **A result that was too good.** Our first simulation scored 100%. The simulated pupils came from the same table as our starting odds, so it proved very little. We built harder tests, with unfamiliar mixes and pupils who break their own rule, and report those.
 - **A reader that only knew American handwriting.** It scored 99% on NIST but 92% on tablet writing by other people, because NIST has few crossed 7s or flagged 1s. Adding 30 writers brought it to 98% on 14 people it had never seen.
-- **Confident about rules it did not know.** With a pupil's rule removed from the library, it still named some other rule 41% of the time. Requiring an exact match to most wrong answers cut that to 11%.
+- **Confident about rules it did not know.** With a pupil's rule removed from the library, it still named some other rule 36% of the time. Requiring an exact match to most wrong answers cut that to 11%.
 
 ## What we learned
 
